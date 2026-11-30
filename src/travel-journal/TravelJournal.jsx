@@ -1,6 +1,11 @@
+//importa o css - No react + vite não encontra os arquivos automaticamente, precisa do import
 import "./travel-journal.css"
+
+//importa o header e o entry (componente de cada item da lista)
 import Header from "./Header"
 import Entry from "./Entry"
+
+//importa as imagens dos lugares, baixados dentro do projeto
 import mountFuji from "./assets/SG010_6.webp"
 import christTheRedeemer from "./assets/christ-the-redeemer.jpg"
 import eiffelTower from "./assets/eiffel-tower.jpg"
@@ -8,6 +13,7 @@ import machuPicchu from "./assets/machu-picchu.jpg"
 import colosseum from "./assets/colosseum.jpg"
 import tajMahal from "./assets/taj-mahal.jpg"
 
+//lista dos lugares
 const entries = [
     {
         id: 1,
@@ -65,16 +71,26 @@ const entries = [
     },
 ]
 
+//função
 export default function TravelJournal() {
+
+    //cria os entryElements, que contem um elemento Entry pra cada item da lista. Usamos o método de array .map()
     const entryElements = entries.map((entry) => (
-        <Entry key={entry.id} {...entry} />
+
+        //O component Entry que vai ser usado no return
+        //O entry.id é importante para ter unicidade pra cada elemento
+        <Entry key={entry.id} {...entry} /> //o operador de propagação é equivalente a passar todas as propriedades do objeto
     ))
+
+    //dentro do entryElements vai ter algo como
+    //<Entry key={1} country="Japan" title="Mount Fuji" {...} />
+    //<Entry key={2} country="Brazil" title="Christ the Redeemer" {...} />
 
     return (
         <div className="travel-journal">
             <Header />
             <main className="journal">
-                {entryElements}
+                {entryElements} 
             </main>
         </div>
     )
