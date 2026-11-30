@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react"
 import FunFacts from "./fun-facts/FunFacts"
 import TravelJournal from "./travel-journal/TravelJournal"
+import ChefClaude from "./chef-claude/ChefClaude"
 
 // Para adicionar uma aula nova: crie a pasta em src/ e inclua um item aqui.
 const projects = [
     { id: "fun-facts", label: "Fun Facts", Component: FunFacts },
     { id: "travel-journal", label: "Travel Journal", Component: TravelJournal },
+    { id: "chef-claude", label: "Chef Claude", Component: ChefClaude },
 ]
 
 const defaultProject = projects[0]
