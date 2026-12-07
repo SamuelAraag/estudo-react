@@ -1,6 +1,7 @@
 import { useState } from "react"
 import "./input-section.css"
 import { getRecipe } from "./ai"
+import ReactMarkdown from "react-markdown"
 
 export default function Main() {
   const [ingredient, setIngredient] = useState("")
@@ -83,7 +84,7 @@ export default function Main() {
       {recipe && (
         <section className="suggested-recipe" aria-live="polite">
           <h2>Chef Claude Recommends:</h2>
-          <div style={{ whiteSpace: "pre-wrap" }}>{recipe}</div>
+          <ReactMarkdown>{recipe}</ReactMarkdown>
         </section>
       )}
     </main>
