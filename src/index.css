@@ -1,5 +1,9 @@
 /* Estilos globais: reset, layout base e menu de projetos.
    O CSS de cada projeto fica dentro da pasta dele. */
+:root {
+    --primary: #61dafb;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -58,7 +62,7 @@ body {
 }
 
 .project-menu-link.active {
-    background-color: #61dafb;
+    background-color: var(--primary);
     color: #16171d;
     font-weight: 600;
 }

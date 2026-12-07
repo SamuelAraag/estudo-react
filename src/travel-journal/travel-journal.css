@@ -76,7 +76,7 @@
     }
 
     .entry-location a:hover {
-        color: #61dafb;
+        color: var(--primary);
     }
 
     .entry-image {
