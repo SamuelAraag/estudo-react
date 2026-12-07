@@ -1,9 +1,26 @@
 import { useState } from "react"
 import "./input-section.css"
+import { getRecipe } from "./ai"
 
 export default function Main() {
   const [ingredient, setIngredient] = useState("")
   const [ingredients, setIngredients] = useState([])
+  const [recipe, setRecipe] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
+
+  async function handleGetRecipe() {
+    setIsLoading(true)
+    setError("")
+    try {
+      const recipeMarkdown = await getRecipe(ingredients)
+      setRecipe(recipeMarkdown)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   function addIngredient(formData) {
     const ingredientValue = formData.get("ingredient")
@@ -49,12 +66,26 @@ export default function Main() {
               <h3>Ready for a recipe?</h3>
               <p>Generate a recipe from your list of ingredients.</p>
             </div>
-            <button className="get-recipe-button" type="button">
-              Get a recipe
+            <button
+              className="get-recipe-button"
+              type="button"
+              onClick={handleGetRecipe}
+              disabled={isLoading}
+            >
+              {isLoading ? "Generating..." : "Get a recipe"}
             </button>
           </div>
         )}
       </section>
+
+      {error && <p className="recipe-error">{error}</p>}
+
+      {recipe && (
+        <section className="suggested-recipe" aria-live="polite">
+          <h2>Chef Claude Recommends:</h2>
+          <div style={{ whiteSpace: "pre-wrap" }}>{recipe}</div>
+        </section>
+      )}
     </main>
   )
 }
