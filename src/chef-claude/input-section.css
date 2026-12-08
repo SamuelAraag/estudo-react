@@ -16,7 +16,7 @@
     color: #fff;
 
     .chef-main {
-        width: min(1040px, calc(100% - 40px));
+        width: min(1080px, calc(100% - 40px));
         margin: 40px auto 64px;
         display: flex;
         justify-content: center;
@@ -28,7 +28,7 @@
         position: sticky;
         top: 24px;
         flex: none;
-        width: 380px;
+        width: 420px;
         height: 640px;
         display: flex;
         flex-direction: column;
