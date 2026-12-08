@@ -77,7 +77,8 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 12px;
+    padding: 0 12px 20px;
+    border-bottom: 1px solid #3a3f4b;
     color: #fff;
     text-decoration: none;
 }
@@ -256,6 +257,7 @@ body {
 
     .app-brand {
         padding: 0;
+        border-bottom: 0;
     }
 
     .app-brand-sub,
