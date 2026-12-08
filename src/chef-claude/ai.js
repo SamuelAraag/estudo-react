@@ -5,9 +5,9 @@ and suggest ONE recipe they could make with some or all of them.
 Rules:
 - You don't need to use every ingredient. You may add a few common pantry items (salt, oil,
   pepper, water, etc.), but keep extra ingredients to a minimum.
-- Detect the language of the ingredient names and write the ENTIRE answer in that language,
-  including the title, descriptions, steps, tips and every heading and label of the structure
-  below (translate "Time", "Servings", "Ingredients", "From your list", etc.).
+- Always write the ENTIRE answer in English, including the title, descriptions, steps, tips
+  and every heading and label of the structure below, even if the ingredient names are in
+  another language. Translate ingredient names to English in the recipe.
 - Use realistic quantities with units (g, ml, cups, tablespoons, units).
 - Steps must be short, clear and in order. Start each step with a bold action verb.
 - Do not add any text before the title or after the tips section.

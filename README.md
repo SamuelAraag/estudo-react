@@ -13,7 +13,18 @@ Publicado em: https://samuelaraag.github.io/estudo-react/
 
 ## Como rodar
 
-Requisitos: [Node.js](https://nodejs.org/) 24 (a mesma versão usada no deploy) e npm.
+Requisitos:
+
+- [Node.js](https://nodejs.org/) 24 (a mesma versão usada no deploy) e npm.
+- Uma chave da API da NVIDIA (gerada em [build.nvidia.com](https://build.nvidia.com/)), para o Chef Claude gerar receitas. Sem ela, o resto do site funciona e o Chef Claude mostra o aviso de erro ao pedir uma receita.
+
+Crie um arquivo `.env` na raiz do projeto com a chave:
+
+```bash
+NVIDIA_API_KEY=sua-chave-aqui
+```
+
+O `.env` está no `.gitignore` e não vai para o repositório. Em desenvolvimento, o proxy do Vite (`vite.config.js`) envia a chave para a API da NVIDIA, então ela nunca chega ao navegador. Em produção, quem guarda a chave é o Worker da Cloudflare (`worker/`), e o build usa a variável `VITE_API_URL` com o endereço dele.
 
 ```bash
 npm install

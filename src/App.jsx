@@ -3,6 +3,7 @@ import FunFacts from "./fun-facts/FunFacts"
 import TravelJournal from "./travel-journal/TravelJournal"
 import ChefClaude from "./chef-claude/ChefClaude"
 import ProjectMenu from "./ProjectMenu"
+import NovidadeModal from "./NovidadeModal"
 
 const projects = [
     { id: "fun-facts", label: "Fun Facts", Component: FunFacts },
@@ -87,6 +88,7 @@ export default function App() {
             >
                 <CurrentProject />
             </div>
+            <NovidadeModal />
         </>
     )
 }
