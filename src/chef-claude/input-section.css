@@ -299,7 +299,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, var(--chef-accent), var(--primary));
+        background-color: var(--primary);
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 0.4s var(--chef-ease);
