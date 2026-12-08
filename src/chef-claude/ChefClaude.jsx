@@ -5,7 +5,7 @@ import Main from "./Main"
 
 export default function ChefClaude() {
   return (
-    <div>
+    <div className="chef-claude">
       <Header />
       <Main />
     </div>
