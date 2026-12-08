@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import FunFacts from "./fun-facts/FunFacts"
 import TravelJournal from "./travel-journal/TravelJournal"
 import ChefClaude from "./chef-claude/ChefClaude"
+import ProjectMenu from "./ProjectMenu"
 
-// Para adicionar uma aula nova: crie a pasta em src/ e inclua um item aqui.
 const projects = [
     { id: "fun-facts", label: "Fun Facts", Component: FunFacts },
     { id: "travel-journal", label: "Travel Journal", Component: TravelJournal },
@@ -12,19 +12,35 @@ const projects = [
 
 const defaultProject = projects[0]
 
-// O projeto aberto vem do hash da URL (ex.: #travel-journal),
-// então dá para recarregar a página ou compartilhar o link direto.
 function getProjectFromHash() {
     const id = window.location.hash.replace("#", "")
     return projects.find((project) => project.id === id) ?? defaultProject
 }
 
+function getIndex(project) {
+    return projects.indexOf(project)
+}
+
 export default function App() {
     const [current, setCurrent] = useState(getProjectFromHash)
+    const [direction, setDirection] = useState(0)
+    const currentRef = useRef(current)
+    const contentRef = useRef(null)
+    const isFirstRenderRef = useRef(true)
 
     useEffect(() => {
         function handleHashChange() {
-            setCurrent(getProjectFromHash())
+            try {
+                const next = getProjectFromHash()
+                const previous = currentRef.current
+                if (next === previous) return
+
+                currentRef.current = next
+                setDirection(Math.sign(getIndex(next) - getIndex(previous)))
+                setCurrent(next)
+            } catch (error) {
+                console.error("[menu]", error)
+            }
         }
 
         window.addEventListener("hashchange", handleHashChange)
@@ -32,34 +48,45 @@ export default function App() {
     }, [])
 
     useEffect(() => {
-        document.title = `${current.label} | estudo-react`
+        document.title = `${current.label} | Estudo React`
+
+        if (isFirstRenderRef.current) {
+            isFirstRenderRef.current = false
+            return
+        }
+
+        window.scrollTo({ top: 0 })
+        contentRef.current?.focus({ preventScroll: true })
     }, [current])
 
+    function handleSkipToContent(event) {
+        try {
+            event.preventDefault()
+            contentRef.current?.focus()
+        } catch (error) {
+            console.error("[menu]", error)
+        }
+    }
+
     const CurrentProject = current.Component
+    const enterClass =
+        direction > 0 ? "app-content enter-next" : direction < 0 ? "app-content enter-prev" : "app-content"
 
     return (
         <>
-            <nav className="project-menu" aria-label="Projetos">
-                <span className="project-menu-label">Projetos</span>
-                <ul className="project-menu-list">
-                    {projects.map((project) => (
-                        <li key={project.id}>
-                            <a
-                                href={`#${project.id}`}
-                                className={
-                                    project.id === current.id
-                                        ? "project-menu-link active"
-                                        : "project-menu-link"
-                                }
-                                aria-current={project.id === current.id ? "page" : undefined}
-                            >
-                                {project.label}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </nav>
-            <CurrentProject />
+            <a className="skip-link" href="#conteudo" onClick={handleSkipToContent}>
+                Pular para o conteúdo
+            </a>
+            <ProjectMenu projects={projects} currentId={current.id} />
+            <div
+                id="conteudo"
+                key={current.id}
+                ref={contentRef}
+                className={enterClass}
+                tabIndex={-1}
+            >
+                <CurrentProject />
+            </div>
         </>
     )
 }

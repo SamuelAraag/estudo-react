@@ -3,9 +3,113 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>estudo-react</title>
+    <title>Estudo React</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: #16171d;
+      }
+
+      .app-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background-color: #16171d;
+        color: #8a8f98;
+        font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.9rem;
+        transition: opacity 0.4s ease;
+      }
+
+      .app-loader.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .app-loader-logo {
+        width: 56px;
+        height: 56px;
+        animation: app-loader-pulse 1.2s ease-in-out infinite;
+      }
+
+      .app-loader-box {
+        fill: #21222a;
+        stroke: #61dafb;
+        stroke-width: 2;
+      }
+
+      .app-loader-mark {
+        fill: none;
+        stroke: #61dafb;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .app-loader-bar {
+        position: relative;
+        width: 120px;
+        height: 3px;
+        overflow: hidden;
+        border-radius: 3px;
+        background-color: #282d35;
+      }
+
+      .app-loader-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 40%;
+        border-radius: 3px;
+        background-color: #61dafb;
+        animation: app-loader-slide 1.2s ease-in-out infinite;
+      }
+
+      @keyframes app-loader-pulse {
+        50% {
+          transform: scale(0.92);
+          opacity: 0.7;
+        }
+      }
+
+      @keyframes app-loader-slide {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(250%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .app-loader,
+        .app-loader-logo,
+        .app-loader-bar::after {
+          animation: none;
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div class="app-loader" id="app-loader" role="status">
+      <svg class="app-loader-logo" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="7" class="app-loader-box" />
+        <path d="M11 9.5 6.5 14l4.5 4.5M17 9.5l4.5 4.5-4.5 4.5" class="app-loader-mark" />
+      </svg>
+      <div class="app-loader-bar" aria-hidden="true"></div>
+      <span>Carregando projetos</span>
+    </div>
+    <noscript>
+      <p style="color: #c9ccd3; text-align: center; font-family: system-ui, sans-serif">
+        Ative o JavaScript para ver os projetos.
+      </p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/index.jsx"></script>
   </body>

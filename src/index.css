@@ -24,51 +24,301 @@ body {
     flex-direction: column;
 }
 
-/* Menu de projetos */
-.project-menu {
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -48px;
+    z-index: 20;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: var(--primary);
+    color: #16171d;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(60px);
+}
+
+.app-menu {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
     display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 8px 30px;
+    flex-direction: column;
+    gap: 24px;
+    width: 240px;
+    padding: 20px 12px;
     background-color: #16171d;
-    border-bottom: 1px solid #3a3f4b;
+    border-right: 1px solid #3a3f4b;
     font-size: 0.9rem;
 }
 
-.project-menu-label {
-    color: #8a8f98;
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px 20px;
+    border-bottom: 1px solid #3a3f4b;
+    color: #fff;
+    text-decoration: none;
 }
 
-.project-menu-list {
+.app-logo {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    transition: transform 0.2s ease;
+}
+
+.app-brand:hover .app-logo {
+    transform: rotate(-8deg);
+}
+
+.app-logo-box {
+    fill: #21222a;
+    stroke: var(--primary);
+    stroke-width: 2;
+}
+
+.app-logo-mark {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.app-brand-text {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.app-brand-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.app-brand-sub {
+    color: #8a8f98;
+    font-size: 0.75rem;
+}
+
+.app-menu-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.project-menu-link {
-    display: block;
-    padding: 6px 12px;
+.app-menu-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    transform-origin: center top;
+    background-color: #282d35;
+    border-radius: 6px;
+    box-shadow: inset 2px 0 0 var(--primary);
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-menu-link {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
     border-radius: 6px;
     color: #c9ccd3;
     text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.project-menu-link:hover {
-    background-color: #282d35;
+.app-menu-link:hover {
     color: #fff;
 }
 
-.project-menu-link.active {
-    background-color: var(--primary);
-    color: #16171d;
+.app-menu-link:not([aria-current="page"]):hover {
+    background-color: #21222a;
+}
+
+.app-menu-link[aria-current="page"] {
+    color: #fff;
     font-weight: 600;
 }
 
+.app-menu-number {
+    color: #8a8f98;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s ease;
+}
+
+.app-menu-link[aria-current="page"] .app-menu-number {
+    color: var(--primary);
+}
+
+.app-menu-end {
+    margin-top: auto;
+    padding: 0 12px;
+}
+
+.app-repo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 12px;
+    border: 1px solid #3a3f4b;
+    border-radius: 6px;
+    color: #c9ccd3;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.app-repo-link:hover {
+    color: #fff;
+    border-color: #8a8f98;
+}
+
+.app-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-left: 240px;
+    outline: none;
+}
+
+.app-content.enter-next {
+    animation: app-enter-next 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-content.enter-prev {
+    animation: app-enter-prev 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes app-enter-next {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+@keyframes app-enter-prev {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+}
+
 @media (max-width: 600px) {
-    .project-menu {
-        padding: 8px 16px;
+    .app-menu {
+        position: sticky;
+        inset: auto;
+        top: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        width: auto;
+        height: 56px;
+        padding: 0 16px;
+        border-right: 0;
+        border-bottom: 1px solid #3a3f4b;
+    }
+
+    .app-brand {
+        padding: 0;
+        border-bottom: 0;
+    }
+
+    .app-brand-sub,
+    .app-menu-number {
+        display: none;
+    }
+
+    .app-menu-scroller {
+        flex: 1;
+        align-self: stretch;
+        display: flex;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .app-menu-list {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .app-menu-link {
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .app-menu-link:not([aria-current="page"]):hover {
+        background-color: transparent;
+    }
+
+    .app-menu-indicator {
+        top: auto;
+        bottom: -1px;
+        width: 100px;
+        height: 2px;
+        transform-origin: left center;
+        background-color: var(--primary);
+        border-radius: 2px;
+        box-shadow: none;
+    }
+
+    .app-menu-end {
+        margin: 0;
+        padding: 0;
+    }
+
+    .app-content {
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link,
+    .app-logo,
+    .app-menu-indicator,
+    .app-menu-link {
+        transition: none;
+    }
+
+    .app-content.enter-next,
+    .app-content.enter-prev {
+        animation: none;
     }
 }

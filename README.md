@@ -1,6 +1,6 @@
 # estudo-react
 
-Projetos de estudo de React, feitos acompanhando o curso da [Scrimba](https://scrimba.com/). Cada aula vira um projeto em sua própria pasta, e um menu no topo da página permite escolher qual abrir.
+Projetos de estudo de React, feitos acompanhando o curso da [Scrimba](https://scrimba.com/). Cada aula vira um projeto em sua própria pasta, e um menu lateral permite escolher qual abrir. No celular, o menu vira uma barra de abas no topo.
 
 Publicado em: https://samuelaraag.github.io/estudo-react/
 
@@ -38,7 +38,8 @@ Para abrir direto em um projeto, use o hash na URL, por exemplo http://localhost
 ```
 src/
 ├── index.jsx              ponto de entrada, renderiza o <App />
-├── App.jsx                menu de projetos
+├── App.jsx                troca de projeto pelo hash da URL
+├── ProjectMenu.jsx        menu lateral com o logo
 ├── index.css              reset global e estilo do menu
 ├── fun-facts/
 │   ├── FunFacts.jsx       raiz do projeto
