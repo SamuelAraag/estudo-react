@@ -2,6 +2,8 @@ import { createRoot } from "react-dom/client"
 import "./index.css"
 import App from "./App"
 
+const LOADER_MIN_MS = 1000
+
 function hideLoader() {
     try {
         const loader = document.getElementById("app-loader")
@@ -9,7 +11,7 @@ function hideLoader() {
 
         loader.classList.add("is-done")
         loader.addEventListener("transitionend", () => loader.remove(), { once: true })
-        setTimeout(() => loader.remove(), 600)
+        setTimeout(() => loader.remove(), 800)
     } catch (error) {
         console.error("[loader]", error)
     }
@@ -18,4 +20,4 @@ function hideLoader() {
 const root = createRoot(document.getElementById("root"))
 
 root.render(<App />)
-requestAnimationFrame(() => requestAnimationFrame(hideLoader))
+setTimeout(hideLoader, Math.max(0, LOADER_MIN_MS - performance.now()))
