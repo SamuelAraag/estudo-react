@@ -87,7 +87,7 @@ export default function ProjectMenu({ projects, currentId }) {
 
             <div className="app-menu-end">
                 <a className="app-repo-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-                    Código<span className="sr-only"> no GitHub, abre em nova aba</span>
+                    by Samuel Araag<span className="sr-only">, código no GitHub, abre em nova aba</span>
                 </a>
             </div>
         </nav>
