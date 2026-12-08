@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from "react"
-
-const REPO_URL = "https://github.com/SamuelAraag/estudo-react"
+import CreditoAutor from "./CreditoAutor"
 
 function Logo() {
     return (
@@ -86,9 +85,7 @@ export default function ProjectMenu({ projects, currentId }) {
             </div>
 
             <div className="app-menu-end">
-                <a className="app-repo-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-                    by Samuel Araag<span className="sr-only">, código no GitHub, abre em nova aba</span>
-                </a>
+                <CreditoAutor variante="cartao" />
             </div>
         </nav>
     )
