@@ -191,134 +191,23 @@ body {
     padding: 0 12px;
 }
 
-.credito-cartao {
-    padding: 12px;
-    border: 1px solid #3a3f4b;
-    border-radius: 10px;
-    background-color: #21222a;
-    animation: credito-entrar 0.35s ease 0.15s both;
-}
-
-.credito-cartao__titulo {
-    margin: 0 0 8px;
-    color: #8a8f98;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-.credito-cartao__lista {
-    display: grid;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.credito-cartao__autor {
-    min-height: 44px;
+.app-repo-link {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 4px 8px;
-    margin: 0 -8px;
-    border-radius: 8px;
-    color: #fff;
+    justify-content: center;
+    min-height: 32px;
+    padding: 6px 12px;
+    border: 1px solid #3a3f4b;
+    border-radius: 6px;
+    color: #c9ccd3;
+    font-size: 0.85rem;
     text-decoration: none;
-    transition: background-color 0.2s ease;
-}
-
-.credito-cartao__autor:hover {
-    background-color: #282d35;
-}
-
-.credito-cartao__autor:hover .credito-cartao__externo {
-    color: var(--primary);
-}
-
-.credito-cartao__avatar {
-    flex: none;
-    width: 2rem;
-    height: 2rem;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
-}
-
-.credito-cartao__texto {
-    min-width: 0;
-    display: grid;
-}
-
-.credito-cartao__nome {
-    font-size: 0.9rem;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.credito-cartao__destino {
-    color: #8a8f98;
-    font-size: 0.75rem;
-}
-
-.credito-cartao__externo {
-    flex: none;
-    width: 12px;
-    height: 12px;
-    margin-left: auto;
-    color: #8a8f98;
-    fill: currentColor;
-    transition: color 0.2s ease;
-}
-
-.credito-autores {
-    margin: 0;
-    color: #8a8f98;
-    font-size: 0.875rem;
-    text-align: center;
-    animation: credito-entrar 0.35s ease 0.15s both;
-}
-
-.credito-autores a {
-    color: inherit;
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid #3a3f4b;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.credito-autores a:hover {
+.app-repo-link:hover {
     color: #fff;
-    border-color: var(--primary);
-}
-
-.credito-autores__autor {
-    white-space: nowrap;
-}
-
-.credito-autores__by {
-    margin-right: 0.25em;
-}
-
-.app-credito-rodape {
-    display: none;
-}
-
-@keyframes credito-entrar {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
+    border-color: #8a8f98;
 }
 
 .app-content {
@@ -411,13 +300,8 @@ body {
     }
 
     .app-menu-end {
-        display: none;
-    }
-
-    .app-credito-rodape {
-        display: block;
-        padding: 16px;
-        border-top: 1px solid #3a3f4b;
+        margin: 0;
+        padding: 0;
     }
 
     .app-content {
@@ -427,9 +311,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .skip-link,
-    .credito-cartao__autor,
-    .credito-cartao__externo,
-    .credito-autores a,
     .app-logo,
     .app-menu-indicator,
     .app-menu-link {
@@ -437,9 +318,7 @@ body {
     }
 
     .app-content.enter-next,
-    .app-content.enter-prev,
-    .credito-cartao,
-    .credito-autores {
+    .app-content.enter-prev {
         animation: none;
     }
 }

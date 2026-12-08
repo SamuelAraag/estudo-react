@@ -3,7 +3,6 @@ import FunFacts from "./fun-facts/FunFacts"
 import TravelJournal from "./travel-journal/TravelJournal"
 import ChefClaude from "./chef-claude/ChefClaude"
 import ProjectMenu from "./ProjectMenu"
-import CreditoAutor from "./CreditoAutor"
 
 const projects = [
     { id: "fun-facts", label: "Fun Facts", Component: FunFacts },
@@ -88,7 +87,6 @@ export default function App() {
             >
                 <CurrentProject />
             </div>
-            <CreditoAutor className="app-credito-rodape" />
         </>
     )
 }
