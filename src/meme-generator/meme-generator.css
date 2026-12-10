@@ -120,7 +120,11 @@
         font-size: 0.9rem;
         font-weight: 700;
         cursor: pointer;
-        transition: filter 0.2s ease, transform 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: filter 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
     }
 
     .meme-button:hover {
@@ -129,6 +133,21 @@
 
     .meme-button:active {
         transform: scale(0.97);
+    }
+
+    .meme-button:disabled {
+        cursor: wait;
+        opacity: 0.75;
+        transform: none;
+    }
+
+    .meme-spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(22, 23, 29, 0.35);
+        border-top-color: #16171d;
+        border-radius: 50%;
+        animation: meme-spin 0.7s linear infinite;
     }
 
     /* Prévia do meme */
@@ -235,5 +254,11 @@
     from {
         opacity: 0;
         transform: translateY(12px);
+    }
+}
+
+@keyframes meme-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
