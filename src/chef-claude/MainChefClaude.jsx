@@ -72,7 +72,7 @@ function RecipeCard({ recipe, onAnother }) {
   )
 }
 
-export default function Main() {
+export default function MainChefClaude() {
   const [ingredient, setIngredient] = useState("")
   const [ingredients, setIngredients] = useState([])
   const [hint, setHint] = useState({ text: "Press Enter to add.", isError: false })
