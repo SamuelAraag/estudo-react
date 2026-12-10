@@ -1,13 +1,13 @@
 import './chef-claude.css'
 
-import Header from "./Header"
-import Main from "./Main"
+import HeaderChefClaude from "./HeaderChefClaude"
+import MainChefClaude from "./MainChefClaude"
 
 export default function ChefClaude() {
   return (
     <div className="chef-claude">
-      <Header />
-      <Main />
+      <HeaderChefClaude />
+      <MainChefClaude />
     </div>
   )
 }

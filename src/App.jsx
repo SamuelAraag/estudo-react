@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from "react"
+
 import FunFacts from "./fun-facts/FunFacts"
 import TravelJournal from "./travel-journal/TravelJournal"
 import ChefClaude from "./chef-claude/ChefClaude"
+import MemeGenerator from "./meme-generator/MemeGenerator"
+
 import ProjectMenu from "./ProjectMenu"
 import NovidadeModal from "./NovidadeModal"
 
 const projects = [
-    { id: "fun-facts", label: "Fun Facts", Component: FunFacts },
-    { id: "travel-journal", label: "Travel Journal", Component: TravelJournal },
-    { id: "chef-claude", label: "Chef Claude", Component: ChefClaude },
+    { id: "fun-facts",      label: "Fun Facts",         Component: FunFacts },
+    { id: "travel-journal", label: "Travel Journal",    Component: TravelJournal },
+    { id: "chef-claude",    label: "Chef Claude",       Component: ChefClaude },
+    { id: "meme-generator", label: "Meme Generator",    Component: MemeGenerator }
 ]
 
 const defaultProject = projects[0]
