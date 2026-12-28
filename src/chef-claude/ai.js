@@ -38,11 +38,19 @@ Respond in markdown using EXACTLY this structure:
 - <one or two practical tips, variations or serving suggestions>
 `
 
-export function buildRecipeRequest(ingredients){
+const MODELS = [
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+]
+
+const MODEL_TIMEOUT_MS = 20000
+
+export function buildRecipeRequest(ingredients, model = MODELS[0]){
     const ingredientsString = ingredients.join(', ');
 
     return {
-        model: "nvidia/nemotron-3.5-bolt-e4b",
+        model,
         max_tokens: 1024,
         temperature: 0.7,
         top_p: 0.95,
@@ -60,13 +68,14 @@ export function buildRecipeRequest(ingredients){
 
 const API_URL = import.meta.env.VITE_API_URL || "/nvidia/v1/chat/completions"
 
-export async function getRecipe(ingredients) {
+async function requestRecipe(ingredients, model) {
     const response = await fetch(API_URL, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
-        body: JSON.stringify(buildRecipeRequest(ingredients)),
+        body: JSON.stringify(buildRecipeRequest(ingredients, model)),
+        signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
     })
 
     if (!response.ok) {
@@ -74,5 +83,27 @@ export async function getRecipe(ingredients) {
     }
 
     const data = await response.json();
-    return data.choices[0].message.content;
+    const choice = data.choices?.[0];
+    const recipe = choice?.message?.content?.trim();
+
+    if (!recipe || choice.finish_reason === "length") {
+        throw new Error("Empty or incomplete recipe");
+    }
+
+    return recipe;
+}
+
+export async function getRecipe(ingredients) {
+    let lastError;
+
+    for (const model of MODELS) {
+        try {
+            return await requestRecipe(ingredients, model);
+        } catch (error) {
+            console.warn(`[chef-claude] ${model} failed, trying the next model`, error);
+            lastError = error;
+        }
+    }
+
+    throw lastError;
 }
